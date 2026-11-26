@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html class="light" lang="en" data-theme="light" data-mode="expert">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CERBERUS-X — Multimodal Evidence Intelligence &amp; Conflict-Aware Reasoning</title>
+  <meta name="description" content="CERBERUS-X: Forensic multimodal evidence investigation, Evidence Graph, Conflict Intel, Claim Explorer, Evidence DNA, Adversarial Shield, and Explainable Verdicts." />
+
+  <!-- Editorial Rose Typography & Material Symbols (with offline CSS fallbacks) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,300..700;1,7..72,300..600&family=Nunito+Sans:ital,opsz,wght@0,6..12,300..700;1,6..12,300..600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/graph.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="stylesheet" href="css/home_chat.css" />
+
+  <!-- Browser Multimodal Extraction & Chart Libraries with Graceful Offline Fallback -->
+  <script defer src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+
+  <!-- Modular Vanilla ES6+ Engine -->
+  <script defer src="js/i18n.js"></script>
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/demo_data.js"></script>
+  <script defer src="js/extraction.js"></script>
+  <script defer src="js/ingestion.js"></script>
+  <script defer src="js/entities.js"></script>
+  <script defer src="js/claims.js"></script>
+  <script defer src="js/retrieval.js"></script>
+  <script defer src="js/conflicts.js"></script>
+  <script defer src="js/reliability.js"></script>
+  <script defer src="js/adversarial.js"></script>
+  <script defer src="js/verdict.js"></script>
+  <script defer src="js/graph.js"></script>
+  <script defer src="js/timeline.js"></script>
+  <script defer src="js/reports.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="app-shell">
+    <!-- Fixed Rose Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-top">
+        <div class="sidebar-header">
+          <div class="brand-lockup">
+            <div class="brand-icon-box" aria-hidden="true">
+              <span class="material-symbols-outlined">token</span>
+            </div>
+            <div>
+              <div class="brand-title">CERBERUS-X</div>
+              <div class="brand-subtitle" data-i18n="brand_sub">EVIDENCE CORE</div>
+            </div>
+          </div>
+          <div class="sidebar-header-right">
+            <span class="version-pill">v4.2</span>
+            <button id="sidebar-close-btn" class="icon-btn mobile-only" type="button" aria-label="Close navigation menu">✕</button>
+          </div>
+        </div>
+
+        <div class="doctrine-strip">
+          <div class="doctrine-kicker">Operational Doctrine</div>
+          <div class="doctrine-text">BEYOND INFO. INTO EVIDENCE.</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" role="navigation">
+        <button class="nav-item active" data-view="home" type="button">
+          <span class="nav-left">
+            <span class="material-symbols-outlined nav-icon" aria-hidden="true">home</span>
+            <span class="nav-label" data-i18n="mod_home">Home</span>
+          </span>
+          <span class="nav-code">START</span>
+        </button>
+
+        <button class="nav-item" data-view="chatbot" type="button">
+          <span class="nav-left">
+            <span class="material-symbols-outlined nav-icon nav-icon-primary" aria-hidden="true">chat</span>
+            <span class="nav-label" data-i18n="mod_chatbot">Chat Assistant</span>
+          </span>
+          <span class="nav-code nav-code-primary">CHAT</span>
+        </button>
+
+        <button class="nav-item" data-view="command-center" type="button">
+          <span class="nav-left">
+            <span class="material-symbols-outlined nav-icon" aria-hidden="true">grid_view</span>
+            <span class="nav-label" data-i18n="mod_command">Overview</span>
+          </span>
+          <span class="nav-code">DASH</span>
+        </button>
+
+        <button class="nav-item" data-view="ingestion" type="button">
+          <span class="nav-left">
+            <span class="material-symbols-outlined nav-icon" aria-hidden="true">upload_file</span>
+            <span class="nav-label" data-i18n="mod_ingestion">Ingestion Pipeline</span>
+          </span>
+          <span class="nav-badge" id="nav-badge-docs">0</span>
+        </button>
+
+        <button class="nav-item" data-view="truthgraph" type="button">
+          <span class="nav-left">
+            <span class="material-symbols-outlined nav-icon" aria-hidden="true">hub</span>
+            <span class="nav-label" data-i18n="mod_graph">Evidence Graph</span>
+          </span>
+          <span class="nav-code" id="nav-badge-nodes">0N</span>
+        </button>
+
+        <button class="nav-item" data-view="conflict-radar" type="button">
+          <span class="nav-left">
+            <span class="material-symbols-outlined nav-icon nav-icon-error" aria-hidden="true">warning</span>
+            <span class="nav-label" data-i18n="mod_conflicts">Conflict Intel</span>
+          </span>
+          <span class="nav-badge badge-danger" id="nav-badge-conflicts">0</span>
+        </button>
+
+        <button class="nav-item" data-view="claims-explorer" type="button">
+          <span class="nav-left">
+            <span class="material-symbols-outlined nav-icon" aria-hidden="true">fact_check</span>
+            <span class="nav-label">Claim Explorer</span>
+          </span>
+          <span class="nav-code">CARDS</span>
+        </button>
+
+        <button class="nav-item" data-view="evidence-dna" type="button">
+          <span class="nav-left">
+            <span class="material-symbols-outlined nav-icon" aria-hidden="true">verified_user</span>
+            <span class="nav-label" data-i18n="mod_dna">Source Trust</span>
+          </span>
+          <span class="nav-code">DNA</span>
+        </button>
+
+        <button class="nav-item" data-view="verdict-engine" type="button">
+          <span class="nav-left">
+            <span class="material-symbols-outlined nav-icon nav-icon-primary" aria-hidden="true">gavel</span>
+            <span class="nav-label" data-i18n="mod_verdict">Truth Engine</span>
+          </span>
+          <span class="nav-code nav-code-primary">VERDICT</span>
+        </button>
+
+        <button class="nav-item" data-view="timeline" type="button">
+          <span class="nav-left">
+            <span class="material-symbols-outlined nav-icon" aria-hidden="true">schedule</span>
+            <span class="nav-label" data-i18n="mod_timeline">Truth Timeline</span>
+          </span>
+          <span class="nav-code">CHRONO</span>
+        </button>
+
+        <button class="nav-item" data-view="adversarial-shield" type="button">
+          <span class="nav-left">
+            <span class="material-symbols-outlined nav-icon" aria-hidden="true">shield</span>
+            <span class="nav-label" data-i18n="mod_shield">Adversarial Shield</span>
+          </span>
+          <span class="nav-badge badge-warn" id="nav-badge-attacks">0</span>
+        </button>
+
+        <button class="nav-item" data-view="reports" type="button">
+          <span class="nav-left">
+            <span class="material-symbols-outlined nav-icon" aria-hidden="true">summarize</span>
+            <span class="nav-label" data-i18n="mod_reports">Reports &amp; Export</span>
+          </span>
+          <span class="nav-code">DOSSIER</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <!-- User profile card -->
+        <div class="user-profile-card" id="sidebar-user-card">
+          <div class="user-profile-avatar-wrap">
+            <img id="sidebar-avatar-img" class="user-profile-avatar" src="" alt="User avatar" width="36" height="36" style="display:none" />
+            <div class="user-profile-avatar-placeholder" id="sidebar-avatar-initials" aria-hidden="true">?</div>
+          </div>
+          <div class="user-profile-info">
+            <div class="user-profile-name" id="sidebar-user-name">Guest</div>
+            <div class="user-profile-role" id="sidebar-user-role">Not signed in</div>
+          </div>
+          <button class="user-profile-logout" id="sidebar-logout-btn" type="button" title="Sign out" aria-label="Sign out">
+            <span class="material-symbols-outlined" aria-hidden="true">logout</span>
+          </button>
+        </div>
+
+        <div class="clearance-card">
+          <div class="clearance-top">
+            <span>SECURITY CLEARANCE</span>
+            <strong class="text-primary">LOCAL // SAFE</strong>
+          </div>
+          <div class="clearance-status">
+            <span class="status-pulse-dot" aria-hidden="true"></span>
+            <span>ACTIVE ENCLAVE SHIELD</span>
+          </div>
+          <div id="lib-status-list" class="lib-status-list"></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="main-column">
+      <!-- Fixed Top Header -->
+      <header class="topbar" role="banner">
+        <div class="topbar-left">
+          <button id="sidebar-open-btn" class="icon-btn mobile-only" type="button" aria-label="Open navigation menu">☰</button>
+          <div class="active-op-pill">
+            <span class="op-label">ACTIVE OP:</span>
+            <label for="active-investigation-select" class="sr-only">Active Investigation</label>
+            <select id="active-investigation-select" class="op-select" aria-label="Select Active Investigation"></select>
+            <span class="live-chip">LIVE</span>
+          </div>
+          <div class="topbar-search-wrap expert-only">
+            <span class="material-symbols-outlined topbar-search-icon" aria-hidden="true">search</span>
+            <input id="global-quick-search" type="search" class="topbar-search-input" placeholder="Query entities, claims, telemetry..." aria-label="Query entities and claims" />
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button id="btn-live-demo" class="btn btn-primary btn-sm" type="button">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span data-i18n="btn_live_demo">LIVE DEMO</span>
+          </button>
+
+          <button id="btn-new-investigation" class="btn btn-secondary btn-sm" type="button" data-i18n="btn_new_case">+ New Case</button>
+
+          <div class="segmented-control" role="group" aria-label="Interface Complexity Mode">
+            <button id="mode-expert-btn" class="seg-btn active" type="button" data-mode-val="expert" data-i18n="mode_expert">Expert</button>
+            <button id="mode-simple-btn" class="seg-btn" type="button" data-mode-val="simple" data-i18n="mode_simple">Simple</button>
+          </div>
+
+          <label for="lang-select" class="sr-only">Interface Language</label>
+          <select id="lang-select" class="select-control select-sm" aria-label="Interface Language">
+            <option value="en">English</option>
+            <option value="kn">ಕನ್ನಡ</option>
+            <option value="hi">हिन्दी</option>
+          </select>
+
+          <button id="theme-toggle-btn" class="icon-btn" type="button" aria-label="Toggle Light or Dark Theme" title="Toggle Contrast Theme">
+            <span class="material-symbols-outlined">contrast</span>
+          </button>
+
+          <button id="btn-reset-demo" class="btn btn-ghost btn-sm" type="button" title="Reset Demo Data" data-i18n="btn_reset">Reset</button>
+
+          <div class="profile-chip expert-only">
+            <div class="avatar-badge" aria-hidden="true">CX</div>
+            <div class="profile-meta">
+              <strong>Lead Analyst</strong>
+              <span>SPEC-INV / SEC-4</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Live Demo Guided Tour Banner -->
+      <section id="demo-tour-banner" class="demo-tour-banner hidden" aria-live="polite">
+        <div class="demo-tour-content">
+          <span class="demo-step-pill" id="demo-step-pill">Step 1 / 12</span>
+          <div class="demo-tour-text">
+            <strong id="demo-step-title">Overview</strong>
+            <p id="demo-step-desc">Inspect live investigation telemetry.</p>
+          </div>
+        </div>
+        <div class="demo-tour-actions">
+          <button id="demo-prev-btn" class="btn btn-secondary btn-sm" type="button">← Prev</button>
+          <button id="demo-next-btn" class="btn btn-primary btn-sm" type="button">Next →</button>
+          <button id="demo-close-btn" class="btn btn-ghost btn-sm" type="button">Exit Tour</button>
+        </div>
+      </section>
+
+      <!-- Simple Mode Accessibility Panel -->
+      <section id="simple-mode-bar" class="simple-mode-bar hidden" aria-label="Simple Mode Assistant">
+        <div class="simple-mode-header">
+          <div>
+            <h2 data-i18n="simple_title">Simple Evidence Check Assistant</h2>
+            <p data-i18n="simple_subtitle">Ask a question, upload a file, or listen to the verdict in plain language.</p>
+          </div>
+          <div class="simple-audio-controls">
+            <button id="btn-voice-input" class="btn btn-large btn-primary" type="button">🎤 <span data-i18n="btn_voice_ask">Speak Question</span></button>
+            <button id="btn-tts-summary" class="btn btn-large btn-secondary" type="button">🔊 <span data-i18n="btn_listen">Listen to Verdict</span></button>
+            <button id="btn-tts-stop" class="btn btn-large btn-ghost hidden" type="button">⏹ Stop Audio</button>
+          </div>
+        </div>
+
+        <div class="simple-query-row">
+          <label for="simple-question-input" class="sr-only">Type or edit your question</label>
+          <input id="simple-question-input" type="text" class="input-large" placeholder="Type a claim or question to check against your uploaded documents..." />
+          <button id="btn-simple-check" class="btn btn-large btn-primary" type="button" data-i18n="btn_check_claim">Check Evidence</button>
+        </div>
+        <div id="voice-status-msg" class="voice-status-msg" aria-live="polite"></div>
+
+        <div class="simple-steps-strip">
+          <button class="simple-step-card" data-jump="ingestion" type="button">
+            <span class="step-num">1</span>
+            <span data-i18n="simple_step_1">Add Documents or Photos</span>
+          </button>
+          <button class="simple-step-card" data-jump="conflict-radar" type="button">
+            <span class="step-num">2</span>
+            <span data-i18n="simple_step_2">Check for Contradictions</span>
+          </button>
+          <button class="simple-step-card" data-jump="verdict-engine" type="button">
+            <span class="step-num">3</span>
+            <span data-i18n="simple_step_3">See Clear Verdict &amp; Gaps</span>
+          </button>
+          <button class="simple-step-card" data-jump="reports" type="button">
+            <span class="step-num">4</span>
+            <span data-i18n="simple_step_4">Print Summary Report</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Main Workspace Viewport -->
+      <main id="main-content" class="main-content" tabindex="-1">
+
+        <!-- MODULE A: OVERVIEW / COMMAND CENTER -->
+        <!-- MODULE HOME: LANDING PAGE -->
+        <section id="view-home" class="view-section active" aria-labelledby="heading-home">
+          <!-- hero -->
+          <div class="home-hero">
+            <div class="home-hero-bg-art" aria-hidden="true"></div>
+            <div class="home-hero-content">
+              <div class="home-hero-badge" data-i18n="home_badge">EVIDENCE INTELLIGENCE PLATFORM</div>
+              <h1 id="heading-home" class="home-hero-title" data-i18n="home_title">Is your document telling the truth?</h1>
+              <p class="home-hero-subtitle" data-i18n="home_sub">Upload a file or ask a question. CERBERUS-X checks the facts, finds contradictions, and shows you a clear verdict — no technical knowledge needed.</p>
+              <div class="home-action-row">
+                <button class="home-cta-btn home-cta-primary" data-view-jump="ingestion" type="button">
+                  <span class="material-symbols-outlined" aria-hidden="true">upload_file</span>
+                  <span data-i18n="home_cta_upload">Check a Document</span>
+                </button>
+                <button class="home-cta-btn home-cta-secondary" id="home-open-chat-btn" type="button">
+                  <span class="material-symbols-outlined" aria-hidden="true">chat</span>
+                  <span data-i18n="home_cta_chat">Chat with Assistant</span>
+                </button>
+                <button class="home-cta-btn home-cta-ghost" data-view-jump="command-center" type="button">
+                  <span class="material-symbols-outlined" aria-hidden="true">grid_view</span>
+                  <span data-i18n="home_cta_expert">Expert Dashboard</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- How it works cards -->
+          <div class="home-steps-section">
+            <h2 class="home-section-title" data-i18n="home_how">How It Works</h2>
+            <div class="home-steps-grid">
+              <div class="home-step-card">
+                <div class="home-step-icon" aria-hidden="true"><span class="material-symbols-outlined">upload_file</span></div>
+                <div class="home-step-num">1</div>
+                <div class="home-step-title" data-i18n="home_step1_title">Upload Documents</div>
+                <div class="home-step-desc" data-i18n="home_step1_desc">Upload PDF, photos, spreadsheets, or paste text. We handle all types.</div>
+              </div>
+              <div class="home-step-card">
+                <div class="home-step-icon" aria-hidden="true"><span class="material-symbols-outlined">fact_check</span></div>
+                <div class="home-step-num">2</div>
+                <div class="home-step-title" data-i18n="home_step2_title">We Check the Facts</div>
+                <div class="home-step-desc" data-i18n="home_step2_desc">We compare all documents, find contradictions, and trace every claim to its source.</div>
+              </div>
+              <div class="home-step-card">
+                <div class="home-step-icon" aria-hidden="true"><span class="material-symbols-outlined">gavel</span></div>
+                <div class="home-step-num">3</div>
+                <div class="home-step-title" data-i18n="home_step3_title">Get a Clear Verdict</div>
+                <div class="home-step-desc" data-i18n="home_step3_desc">See a plain-language verdict: Supported, Conflicting, Refuted, or Not Enough Proof.</div>
+              </div>
+              <div class="home-step-card">
+                <div class="home-step-icon" aria-hidden="true"><span class="material-symbols-outlined">summarize</span></div>
+                <div class="home-step-num">4</div>
+                <div class="home-step-title" data-i18n="home_step4_title">Get a Report</div>
+                <div class="home-step-desc" data-i18n="home_step4_desc">Download a formal report with all findings, sources, and evidence trails.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Feature highlights -->
+          <div class="home-features-section">
+            <h2 class="home-section-title" data-i18n="home_features_title">What Makes CERBERUS-X Special</h2>
+            <div class="home-features-grid">
+              <div class="home-feature-item">
+                <span class="material-symbols-outlined home-feature-icon" aria-hidden="true">hub</span>
+                <div>
+                  <div class="home-feature-name" data-i18n="home_feat1">Evidence Knowledge Graph</div>
+                  <div class="home-feature-desc" data-i18n="home_feat1d">See how documents connect and where they disagree.</div>
+                </div>
+              </div>
+              <div class="home-feature-item">
+                <span class="material-symbols-outlined home-feature-icon" aria-hidden="true">shield</span>
+                <div>
+                  <div class="home-feature-name" data-i18n="home_feat2">Adversarial Shield</div>
+                  <div class="home-feature-desc" data-i18n="home_feat2d">Detects hidden manipulation attempts in documents.</div>
+                </div>
+              </div>
+              <div class="home-feature-item">
+                <span class="material-symbols-outlined home-feature-icon" aria-hidden="true">translate</span>
+                <div>
+                  <div class="home-feature-name" data-i18n="home_feat3">Multilingual</div>
+                  <div class="home-feature-desc" data-i18n="home_feat3d">Works in English, ಕನ್ನಡ (Kannada), and हिन्दी (Hindi).</div>
+                </div>
+              </div>
+              <div class="home-feature-item">
+                <span class="material-symbols-outlined home-feature-icon" aria-hidden="true">record_voice_over</span>
+                <div>
+                  <div class="home-feature-name" data-i18n="home_feat4">Voice Input & Read Aloud</div>
+                  <div class="home-feature-desc" data-i18n="home_feat4d">Speak your question. Listen to the verdict. No typing needed.</div>
+                </div>
+              </div>
+              <div class="home-feature-item">
+                <span class="material-symbols-outlined home-feature-icon" aria-hidden="true">lock</span>
+                <div>
+                  <div class="home-feature-name" data-i18n="home_feat5">100% Private</div>
+                  <div class="home-feature-desc" data-i18n="home_feat5d">Everything runs in your browser. No data leaves your device.</div>
+                </div>
+              </div>
+              <div class="home-feature-item">
+                <span class="material-symbols-outlined home-feature-icon" aria-hidden="true">visibility</span>
+                <div>
+                  <div class="home-feature-name" data-i18n="home_feat6">Expert Mode Available</div>
+                  <div class="home-feature-desc" data-i18n="home_feat6d">Switch to full forensic mode with graphs, timelines, and DNA profiling.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live stats strip -->
+          <div class="home-stats-strip">
+            <div class="home-stat-item">
+              <div class="home-stat-val" id="home-stat-docs">0</div>
+              <div class="home-stat-label" data-i18n="home_stat_docs">Documents Loaded</div>
+            </div>
+            <div class="home-stat-item">
+              <div class="home-stat-val" id="home-stat-claims">0</div>
+              <div class="home-stat-label" data-i18n="home_stat_claims">Claims Extracted</div>
+            </div>
+            <div class="home-stat-item">
+              <div class="home-stat-val" id="home-stat-conflicts">0</div>
+              <div class="home-stat-label" data-i18n="home_stat_conflicts">Contradictions Found</div>
+            </div>
+            <div class="home-stat-item">
+              <div class="home-stat-val" id="home-stat-cases">0</div>
+              <div class="home-stat-label" data-i18n="home_stat_cases">Active Cases</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- MODULE CHATBOT: CHAT INTERFACE PAGE -->
+        <section id="view-chatbot" class="view-section" aria-labelledby="heading-chatbot">
+          <div class="view-header">
+            <div>
+              <h1 id="heading-chatbot" data-i18n="mod_chatbot">Evidence Chat Assistant</h1>
+              <p class="view-subtitle" data-i18n="chat_page_sub">Ask questions in plain language. I'll search your evidence and give a clear, traceable answer.</p>
+            </div>
+            <div class="quick-actions">
+              <button id="btn-chatbot-clear" class="btn btn-secondary btn-sm" type="button" data-i18n="chat_clear">Clear History</button>
+            </div>
+          </div>
+          <div class="chatbot-page-layout">
+            <div class="chatbot-main-pane">
+              <div id="chatbot-page-messages" class="chatbot-page-messages" role="log" aria-live="polite" aria-label="Conversation">
+                <div class="chat-welcome" id="chatbot-page-welcome">
+                  <span class="material-symbols-outlined chat-welcome-icon" aria-hidden="true">record_voice_over</span>
+                  <div class="chat-welcome-text" data-i18n="chat_welcome">Hello! Ask me anything about your evidence documents. I'll check the facts for you.</div>
+                  <div class="home-steps-grid chatbot-suggestion-grid" style="margin-top:1.5rem">
+                    <button class="chatbot-suggestion-pill" type="button" data-suggest="What are the main contradictions in the documents?">What contradictions exist?</button>
+                    <button class="chatbot-suggestion-pill" type="button" data-suggest="Which source is most reliable?">Most reliable source?</button>
+                    <button class="chatbot-suggestion-pill" type="button" data-suggest="Are there any adversarial attacks detected?">Any attacks detected?</button>
+                    <button class="chatbot-suggestion-pill" type="button" data-suggest="Summarize the main claims and their verdicts.">Summarize all claims</button>
+                  </div>
+                </div>
+              </div>
+              <div class="chatbot-input-block">
+                <div class="chat-lang-row">
+                  <span class="chat-lang-label" data-i18n="chat_lang">Language:</span>
+                  <select id="chatbot-lang-select" class="chat-lang-select" aria-label="Chat language">
+                    <option value="en">English</option>
+                    <option value="kn">ಕನ್ನಡ</option>
+                    <option value="hi">हिन्दी</option>
+                  </select>
+                  <button id="chatbot-voice-btn" class="chat-icon-btn" type="button" aria-label="Speak your question" title="Voice Input">
+                    <span class="material-symbols-outlined" aria-hidden="true">mic</span>
+                  </button>
+                  <span id="chatbot-voice-status" class="chat-voice-status"></span>
+                </div>
+                <div class="chat-input-row">
+                  <input id="chatbot-page-input" type="text" class="chat-input" placeholder="Ask about your documents..." aria-label="Type your question" autocomplete="off" />
+                  <button id="chatbot-page-send" class="chat-send-btn" type="button" aria-label="Send">
+                    <span class="material-symbols-outlined" aria-hidden="true">send</span>
+                  </button>
+                  <button id="chatbot-tts-btn" class="chat-icon-btn" type="button" aria-label="Read last answer aloud" title="Read Aloud">
+                    <span class="material-symbols-outlined" aria-hidden="true">volume_up</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="chatbot-side-pane expert-only">
+              <div class="card">
+                <div class="card-header"><h2>Investigation Context</h2></div>
+                <div id="chatbot-context-panel" class="stack-list"></div>
+              </div>
+              <div class="card" style="margin-top:1rem">
+                <div class="card-header"><h2>Chat Tips</h2></div>
+                <ul class="chatbot-tips-list">
+                  <li>Ask: <em>"Which documents conflict?"</em></li>
+                  <li>Ask: <em>"Is [claim] supported by evidence?"</em></li>
+                  <li>Ask: <em>"What is the verdict for [topic]?"</em></li>
+                  <li>Ask: <em>"Are there suspicious patterns?"</em></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="view-command-center" class="view-section" aria-labelledby="heading-command-center">
+          <!-- Hero Banner -->
+          <div class="hero-banner">
+            <div class="hero-glow" aria-hidden="true"></div>
+            <div class="hero-content">
+              <div class="hero-pill">
+                <span class="status-pulse-dot" aria-hidden="true"></span>
+                <span>OFFLINE-FIRST LOCAL REASONING ENGINE ACTIVE</span>
+              </div>
+              <h1 id="heading-command-center" class="hero-headline">
+                Truth is not found in one source.<br />
+                <span class="hero-highlight">It is proven across evidence.</span>
+              </h1>
+              <p class="hero-desc" id="cc-active-case-banner">
+                Uncover contradictions. Connect multimodal evidence fragments. Inspect explainable provenance and blind spots behind conflicting filings.
+              </p>
+            </div>
+            <div class="hero-actions">
+              <button class="btn btn-primary btn-lg" data-jump="ingestion" type="button">
+                <span>START INVESTIGATION</span>
+                <span class="material-symbols-outlined">arrow_forward</span>
+              </button>
+              <button id="btn-hero-explore" class="btn btn-secondary btn-lg" type="button">
+                <span class="material-symbols-outlined text-primary">explore</span>
+                <span>EXPLORE DEMO TOUR</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 6 Key Metrics Grid -->
+          <div class="kpi-grid" id="cc-kpi-grid" aria-label="Investigation Statistics"></div>
+
+          <!-- Rose Two-Column Split (7/5) -->
+          <div class="overview-split">
+            <!-- Left 7 Cols: Critical Conflict Alerts -->
+            <div class="overview-left">
+              <div class="section-head-row">
+                <div class="section-head-left">
+                  <span class="material-symbols-outlined text-error">crisis_alert</span>
+                  <h2>Critical Conflict Alerts</h2>
+                </div>
+                <span class="pill-danger" id="cc-conflict-pill">0 UNRESOLVED</span>
+              </div>
+              <div id="cc-critical-conflicts" class="stack-list"></div>
+
+              <div class="card" style="margin-top:20px;">
+                <div class="card-header">
+                  <h2>Evidence &amp; Verdict Distribution</h2>
+                  <span class="tag tag-info">Live Corpus</span>
+                </div>
+                <div class="chart-box">
+                  <canvas id="chart-evidence-dist" aria-label="Evidence Distribution Chart"></canvas>
+                  <div id="chart-fallback-dist" class="chart-fallback hidden"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right 5 Cols: Source Reliability + Recent Investigations + How It Works -->
+            <div class="overview-right">
+              <div class="card" id="cc-reliability-snapshot"></div>
+
+              <div class="card">
+                <div class="card-header">
+                  <div class="section-head-left">
+                    <span class="material-symbols-outlined text-primary">folder_special</span>
+                    <h2>Recent Investigations</h2>
+                  </div>
+                  <span class="tag tag-neutral" id="cc-inv-count">8 Cases</span>
+                </div>
+                <div id="cc-investigations-list" class="investigations-list"></div>
+              </div>
+
+              <div class="card doctrine-notice-card">
+                <div class="section-head-left" style="margin-bottom:8px;">
+                  <span class="material-symbols-outlined text-primary">lightbulb</span>
+                  <h3>How Cerberus-X Works</h3>
+                </div>
+                <p class="muted" style="margin:0;">
+                  We never trust single files or blind AI outputs. CERBERUS-X decomposes documents into traceable claims, cross-examines numbers, dates, and provenance, quarantines adversarial instructions, and highlights missing evidence.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- MODULE B: MULTIMODAL INGESTION PIPELINE -->
+        <section id="view-ingestion" class="view-section" aria-labelledby="heading-ingestion">
+          <div class="view-header">
+            <div>
+              <h1 id="heading-ingestion" data-i18n="mod_ingestion">Multimodal Ingestion Pipeline</h1>
+              <p class="view-subtitle">Ingest PDF, PNG/JPG (Tesseract OCR), CSV, XLSX (SheetJS), DOCX (Mammoth), and TXT with safe text rendering.</p>
+            </div>
+            <div class="quick-actions">
+              <button id="btn-run-pipeline" class="btn btn-primary" type="button">Re-Run Reasoning Pipeline</button>
+            </div>
+          </div>
+
+          <div class="card upload-zone-card">
+            <div id="drop-zone" class="drop-zone" tabindex="0" role="button" aria-label="Upload evidence files by clicking or dragging">
+              <span class="material-symbols-outlined drop-zone-icon" aria-hidden="true">upload_file</span>
+              <h3>Drag &amp; Drop Evidence Files Here</h3>
+              <p>Supports <strong>PDF, PNG, JPG/JPEG, TXT, CSV, XLSX, DOCX</strong> (Max recommended browser file size: 15 MB)</p>
+              <input id="file-input" type="file" multiple accept=".pdf,.png,.jpg,.jpeg,.txt,.csv,.xlsx,.xls,.docx" class="sr-only" />
+              <div class="drop-zone-actions">
+                <button id="btn-select-files" class="btn btn-primary" type="button">Choose Files</button>
+                <button id="btn-add-paste-evidence" class="btn btn-secondary" type="button">Paste Raw Text / Claim</button>
+              </div>
+            </div>
+            <div id="ingestion-progress" class="ingestion-progress hidden" aria-live="polite">
+              <div class="progress-bar-track"><div id="ingestion-progress-fill" class="progress-bar-fill"></div></div>
+              <span id="ingestion-progress-label">Preparing ingestion...</span>
+            </div>
+          </div>
+
+          <div class="dashboard-grid ingestion-split">
+            <article class="card">
+              <div class="card-header">
+                <h2>Case Document Queue</h2>
+                <span class="tag tag-info" id="ingestion-doc-count">0 files</span>
+              </div>
+              <div id="ingestion-doc-list" class="doc-queue-list"></div>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <h2>Extracted Content &amp; Metadata Inspector</h2>
+                <span class="tag tag-neutral" id="inspector-doc-modality">Select a document</span>
+              </div>
+              <div id="ingestion-inspector" class="inspector-panel">
+                <p class="empty-state">Select any ingested document to inspect extracted text, metadata, and error recovery options.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- MODULE C: EVIDENCE GRAPH (ROSE WORKSPACE) -->
+        <section id="view-truthgraph" class="view-section" aria-labelledby="heading-truthgraph">
+          <div class="card graph-header-card">
+            <div class="graph-header-left">
+              <div class="graph-header-icon">
+                <span class="material-symbols-outlined">hub</span>
+              </div>
+              <div>
+                <div class="graph-header-kicker">
+                  <span>CERBERUS-X CORE</span>
+                  <span class="tag tag-info">LIVE MESH</span>
+                </div>
+                <h1 id="heading-truthgraph" data-i18n="mod_graph">Multimodal Evidence Knowledge Graph</h1>
+              </div>
+            </div>
+            <div class="graph-toolbar">
+              <select id="graph-filter-type" class="select-control select-sm" aria-label="Filter by node type">
+                <option value="all">All Node Types</option>
+                <option value="claim">Claims</option>
+                <option value="document">Documents / Media</option>
+                <option value="entity">Entities &amp; Locations</option>
+                <option value="source">Sources</option>
+              </select>
+              <select id="graph-filter-verdict" class="select-control select-sm" aria-label="Filter by verdict">
+                <option value="all">All Verdicts</option>
+                <option value="SUPPORTED">Supported</option>
+                <option value="REFUTED">Refuted</option>
+                <option value="CONFLICTING_EVIDENCE">Conflicting</option>
+                <option value="INSUFFICIENT_EVIDENCE">Insufficient</option>
+              </select>
+              <button id="graph-run-solver" class="btn btn-primary btn-sm" type="button">
+                <span class="material-symbols-outlined">bolt</span>
+                <span>Run Conflict Solver</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="graph-layout">
+            <div class="graph-left-col">
+              <div class="card graph-canvas-card">
+                <div class="graph-hud-top">
+                  <div class="graph-search-box">
+                    <span class="material-symbols-outlined" aria-hidden="true">search</span>
+                    <input id="graph-search" type="search" placeholder="Filter graph nodes..." aria-label="Filter graph nodes" />
+                  </div>
+                  <div class="graph-physics-pill">
+                    <span class="status-pulse-dot"></span>
+                    <span>Layout: Deterministic</span>
+                  </div>
+                </div>
+
+                <svg id="truthgraph-svg" class="truthgraph-svg" viewBox="0 0 960 560" role="img" aria-label="Interactive Evidence Knowledge Graph"></svg>
+
+                <div class="graph-hud-bottom">
+                  <div class="graph-legend" aria-label="Graph Legend">
+                    <span><i class="legend-dot node-claim"></i> Claim</span>
+                    <span><i class="legend-dot node-document"></i> Doc / Media</span>
+                    <span><i class="legend-dot node-entity"></i> Entity</span>
+                    <span><i class="legend-dot node-source"></i> Source</span>
+                    <span><i class="legend-line edge-supports"></i> Supports</span>
+                    <span><i class="legend-line edge-contradicts"></i> Conflict</span>
+                  </div>
+                  <div class="graph-zoom-group">
+                    <button id="graph-zoom-in" class="icon-btn" type="button" title="Zoom In">+</button>
+                    <button id="graph-zoom-out" class="icon-btn" type="button" title="Zoom Out">−</button>
+                    <button id="graph-reset-btn" class="btn btn-secondary btn-sm" type="button">Reset</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="graph-metrics-ribbon" id="graph-metrics-ribbon"></div>
+            </div>
+
+            <aside class="card graph-detail-card" aria-live="polite">
+              <div class="card-header">
+                <div>
+                  <div class="kicker-label" id="graph-node-type-tag">CLICK A NODE</div>
+                  <h2>Node Inspector</h2>
+                </div>
+              </div>
+              <div id="graph-node-detail" class="graph-node-detail">
+                <p class="empty-state">Click any Claim, Document, Entity, or Source node in the Evidence Graph to inspect metadata, contradictions, and connected evidence trails.</p>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- MODULE: CLAIM EXPLORER (ROSE SPLIT VIEW) -->
+        <section id="view-claims-explorer" class="view-section" aria-labelledby="heading-claims-explorer">
+          <div class="claims-header-row">
+            <div>
+              <div class="claims-kicker-row">
+                <span class="tag tag-info">EVIDENCE EXPLORER</span>
+                <span class="muted" id="claims-explorer-count">// 0 Claims Indexed</span>
+              </div>
+              <h1 id="heading-claims-explorer" class="page-serif-title">Every statement deserves verification.</h1>
+            </div>
+            <div class="quick-actions">
+              <button class="btn btn-secondary btn-sm" data-jump="reports" type="button">Export Dossier</button>
+              <button class="btn btn-primary btn-sm" data-jump="ingestion" type="button">+ Ingest New Evidence</button>
+            </div>
+          </div>
+
+          <div class="claims-filter-bar card">
+            <div class="claims-search-wrap">
+              <span class="material-symbols-outlined" aria-hidden="true">search</span>
+              <input id="claims-explorer-search" type="search" placeholder="Search claims, entities, or document IDs..." aria-label="Search claims" />
+            </div>
+            <div class="claims-filter-pills" id="claims-filter-pills">
+              <button class="filter-pill active" data-claim-filter="all" type="button">All</button>
+              <button class="filter-pill" data-claim-filter="SUPPORTED" type="button">Supported</button>
+              <button class="filter-pill" data-claim-filter="CONFLICTING_EVIDENCE" type="button">Conflicting</button>
+              <button class="filter-pill" data-claim-filter="REFUTED" type="button">Refuted</button>
+              <button class="filter-pill" data-claim-filter="INSUFFICIENT_EVIDENCE" type="button">Insufficient</button>
+            </div>
+          </div>
+
+          <div class="claims-split-layout">
+            <div id="claims-explorer-grid" class="stack-list"></div>
+            <aside class="card claims-inspector-sticky" id="claims-explorer-inspector" aria-live="polite"></aside>
+          </div>
+        </section>
+
+        <!-- MODULE D: CONFLICT INTEL / RADAR -->
+        <section id="view-conflict-radar" class="view-section" aria-labelledby="heading-conflict-radar">
+          <div class="view-header">
+            <div>
+              <h1 id="heading-conflict-radar" data-i18n="mod_conflicts">Conflict Intel &amp; Radar</h1>
+              <p class="view-subtitle">Side-by-side detection of date, numerical, entity, location, status, and factual contradictions with context analysis.</p>
+            </div>
+            <div class="quick-actions">
+              <label for="conflict-category-filter" class="sr-only">Filter conflict category</label>
+              <select id="conflict-category-filter" class="select-control select-sm">
+                <option value="all">All Conflict Categories</option>
+                <option value="date">Date Conflicts</option>
+                <option value="numerical">Numerical Conflicts</option>
+                <option value="entity">Entity Conflicts</option>
+                <option value="location">Location Conflicts</option>
+                <option value="status">Status Conflicts</option>
+                <option value="factual">Direct Factual Contradictions</option>
+              </select>
+            </div>
+          </div>
+          <div id="conflict-radar-list" class="stack-list"></div>
+        </section>
+
+        <!-- MODULE E: SOURCE TRUST / EVIDENCE DNA -->
+        <section id="view-evidence-dna" class="view-section" aria-labelledby="heading-evidence-dna">
+          <div class="view-header">
+            <div>
+              <h1 id="heading-evidence-dna" data-i18n="mod_dna">Source Trust &amp; Evidence DNA</h1>
+              <p class="view-subtitle">Separates observed source facts from explainable heuristic indicators. Reliability indicators are never treated as proof of truth.</p>
+            </div>
+          </div>
+          <div class="notice-banner">
+            <strong>Epistemic Safeguard:</strong> CERBERUS-X distinguishes verifiable metadata &amp; corroboration counts (<em>Observed Facts</em>) from weighted <em>Heuristic Indicators</em>.
+          </div>
+          <div id="evidence-dna-grid" class="dna-grid"></div>
+        </section>
+
+        <!-- MODULE F: TRUTH TIMELINE -->
+        <section id="view-timeline" class="view-section" aria-labelledby="heading-timeline">
+          <div class="view-header">
+            <div>
+              <h1 id="heading-timeline" data-i18n="mod_timeline">Truth Timeline</h1>
+              <p class="view-subtitle">Chronological separation of Document Creation, Publication, Evidence Extraction, and Conflict Discovery.</p>
+            </div>
+            <div class="quick-actions">
+              <select id="timeline-filter" class="select-control select-sm" aria-label="Filter timeline events">
+                <option value="all">All Event Types</option>
+                <option value="published">Document Published</option>
+                <option value="created">Document Created</option>
+                <option value="extracted">Extracted in System</option>
+                <option value="conflict">Conflict Detected</option>
+                <option value="adversarial">Adversarial Alert</option>
+              </select>
+            </div>
+          </div>
+          <div id="truth-timeline-container" class="timeline-container"></div>
+        </section>
+
+        <!-- MODULE G: ADVERSARIAL SHIELD -->
+        <section id="view-adversarial-shield" class="view-section" aria-labelledby="heading-adversarial-shield">
+          <div class="view-header">
+            <div>
+              <h1 id="heading-adversarial-shield" data-i18n="mod_shield">Adversarial Shield</h1>
+              <p class="view-subtitle">Detects embedded AI prompt injections, system override directives, hidden/zero-width text, and metadata timestamp anomalies.</p>
+            </div>
+            <div class="quick-actions">
+              <button id="btn-test-injection-scanner" class="btn btn-secondary btn-sm" type="button">Test Custom Text Scanner</button>
+            </div>
+          </div>
+          <div class="notice-banner notice-warning">
+            <strong>Scope Limitation:</strong> Deterministic lexical, structural, and metadata checks detect prompt injections and timestamp anomalies. Pixel-level image deepfake detection requires dedicated forensic vision models outside a browser-only prototype.
+          </div>
+          <div id="adversarial-list" class="stack-list"></div>
+        </section>
+
+        <!-- MODULE H & I: TRUTH ENGINE (VERDICTS & BLIND SPOTS) -->
+        <section id="view-verdict-engine" class="view-section" aria-labelledby="heading-verdict-engine">
+          <div class="view-header">
+            <div>
+              <h1 id="heading-verdict-engine" data-i18n="mod_verdict">Truth Engine &amp; Evidence Blind Spot Detector</h1>
+              <p class="view-subtitle">Traceable SUPPORTED, REFUTED, CONFLICTING EVIDENCE, and INSUFFICIENT EVIDENCE evaluations — zero invented citations or arbitrary AI % scores.</p>
+            </div>
+          </div>
+          <div id="verdict-cards-list" class="stack-list"></div>
+        </section>
+
+        <!-- MODULE J: REPORTS & DATASET IMPORT -->
+        <section id="view-reports" class="view-section" aria-labelledby="heading-reports">
+          <div class="view-header">
+            <div>
+              <h1 id="heading-reports" data-i18n="mod_reports">Investigation Report Generator &amp; Datasets</h1>
+              <p class="view-subtitle">Generate a formal printable forensic report or import external FEVER / FEVEROUS / DocVQA / TABFACT JSON datasets.</p>
+            </div>
+            <div class="quick-actions">
+              <button id="btn-print-report" class="btn btn-primary" type="button">🖨 Print / Export PDF Report</button>
+              <button id="btn-export-json" class="btn btn-secondary" type="button">⬇ Export Investigation JSON</button>
+            </div>
+          </div>
+
+          <div class="card dataset-import-card no-print">
+            <div class="card-header">
+              <h2>Public Benchmark Dataset Integration (JSON Importer)</h2>
+              <span class="tag tag-info">FEVER • FEVEROUS • DocVQA • TABFACT</span>
+            </div>
+            <p class="muted">Import additional JSON records conforming to FEVER, FEVEROUS, DocVQA, TABFACT, or CERBERUS-X schema.</p>
+            <div class="dataset-import-controls">
+              <input id="dataset-json-input" type="file" accept=".json" class="input-sm" aria-label="Import JSON dataset file" />
+              <button id="btn-import-dataset" class="btn btn-secondary btn-sm" type="button">Import JSON Dataset</button>
+              <span id="dataset-import-status" class="muted"></span>
+            </div>
+          </div>
+
+          <article id="printable-report-sheet" class="card report-sheet"></article>
+        </section>
+      </main>
+
+      <!-- Bottom Telemetry Footer -->
+      <footer class="telemetry-footer no-print" role="contentinfo">
+        <div class="footer-left">
+          <span class="footer-metric"><span class="status-pulse-dot" aria-hidden="true"></span> LATENCY: <strong id="footer-latency">2ms</strong></span>
+          <span class="footer-metric">NODES: <strong id="footer-nodes">0 ACTIVE</strong></span>
+          <span class="footer-metric"><span class="text-error">CONFLICTS:</span> <span class="pill-danger-sm" id="footer-conflicts">0 UNRESOLVED</span></span>
+        </div>
+        <div class="footer-right">
+          <span>CERBERUS-X DETERMINISTIC ENGINE</span>
+          <strong class="text-primary">SEC-LEVEL 4</strong>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Modal Dialog -->
+  <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modal-title">Modal</h2>
+        <button id="modal-close-btn" class="icon-btn" type="button" aria-label="Close modal">✕</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Floating Chat Bubble -->
+  <button id="chat-bubble" class="chat-bubble" type="button" aria-label="Open Chat Assistant" title="Chat with Evidence Assistant">
+    <span class="material-symbols-outlined" aria-hidden="true">chat</span>
+    <span class="chat-bubble-badge hidden" id="chat-bubble-badge">0</span>
+  </button>
+
+  <!-- Slide-in Chat Panel -->
+  <aside id="chat-panel" class="chat-panel hidden" aria-label="Evidence Chat Assistant" role="complementary">
+    <div class="chat-panel-header">
+      <div class="chat-panel-title-row">
+        <span class="material-symbols-outlined" aria-hidden="true">assistant</span>
+        <span class="chat-panel-title" data-i18n="chat_title">Evidence Assistant</span>
+        <span class="chat-panel-badge">AI-FREE</span>
+      </div>
+      <div class="chat-panel-subtitle" data-i18n="chat_subtitle">Ask questions about your documents in plain language.</div>
+      <button id="chat-panel-close" class="icon-btn" type="button" aria-label="Close chat panel">✕</button>
+    </div>
+    <div id="chat-messages" class="chat-messages" role="log" aria-live="polite" aria-label="Conversation history">
+      <div class="chat-welcome" id="chat-welcome-msg">
+        <span class="material-symbols-outlined chat-welcome-icon" aria-hidden="true">record_voice_over</span>
+        <div class="chat-welcome-text" data-i18n="chat_welcome">Hello! Ask me anything about your evidence documents. I'll check the facts for you.</div>
+      </div>
+    </div>
+    <div class="chat-input-area">
+      <div class="chat-lang-row">
+        <span class="chat-lang-label">Lang:</span>
+        <select id="chat-lang-select" class="chat-lang-select" aria-label="Chat language">
+          <option value="en">English</option>
+          <option value="kn">ಕನ್ನಡ</option>
+          <option value="hi">हिन्दी</option>
+        </select>
+        <button id="chat-voice-btn" class="chat-icon-btn" type="button" aria-label="Speak your question" title="Voice Input">
+          <span class="material-symbols-outlined" aria-hidden="true">mic</span>
+        </button>
+        <span id="chat-voice-status" class="chat-voice-status"></span>
+      </div>
+      <div class="chat-input-row">
+        <input id="chat-input" type="text" class="chat-input" data-i18n-placeholder="chat_placeholder" placeholder="Ask about your documents..." aria-label="Type your question" autocomplete="off" />
+        <button id="chat-send-btn" class="chat-send-btn" type="button" aria-label="Send question">
+          <span class="material-symbols-outlined" aria-hidden="true">send</span>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Auth Guard + User Profile -->
+  <script>
+    (function authGuard() {
+      var user = null;
+      try { user = JSON.parse(localStorage.getItem('cx_user') || 'null'); } catch {}
+      if (!user || !user.name) {
+        window.location.replace('login.html');
+        return;
+      }
+      // Populate sidebar profile
+      var nameEl = document.getElementById('sidebar-user-name');
+      var roleEl = document.getElementById('sidebar-user-role');
+      var avatarImg = document.getElementById('sidebar-avatar-img');
+      var avatarInit = document.getElementById('sidebar-avatar-initials');
+      var logoutBtn = document.getElementById('sidebar-logout-btn');
+      if (nameEl) nameEl.textContent = user.name || 'User';
+      if (roleEl) roleEl.textContent = (user.login ? '@' + user.login + ' · ' : '') + (user.role || 'Investigator');
+      if (user.avatar && avatarImg) {
+        avatarImg.src = user.avatar;
+        avatarImg.style.display = 'block';
+        if (avatarInit) avatarInit.style.display = 'none';
+      } else if (avatarInit) {
+        avatarInit.textContent = (user.name || 'U').charAt(0).toUpperCase();
+        avatarInit.style.display = 'flex';
+      }
+      if (logoutBtn) {
+        logoutBtn.addEventListener('click', function () {
+          if (confirm('Sign out of CERBERUS-X?')) {
+            localStorage.removeItem('cx_user');
+            window.location.replace('login.html');
+          }
+        });
+      }
+      // Store user globally for JS modules
+      window.CX_USER = user;
+    })();
+  </script>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+</body>
+</html>

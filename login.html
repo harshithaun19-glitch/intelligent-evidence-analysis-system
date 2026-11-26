@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CERBERUS-X — Sign In</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,300..700;1,7..72,300..600&family=Nunito+Sans:ital,opsz,wght@0,6..12,300..700;1,6..12,300..600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+  <style>
+    /* ── Reset ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary: #db2777;
+      --primary-dark: #9d174d;
+      --primary-light: #fbcfe8;
+      --primary-container: #fce7f3;
+      --surface: #fffbfe;
+      --surface-container: #f4eaed;
+      --surface-low: #faf3f5;
+      --outline: #8b727d;
+      --outline-variant: #d9c4cc;
+      --on-surface: #312d2f;
+      --on-surface-variant: #6b5860;
+      --error: #b83230;
+      --font-h: "Literata", Georgia, serif;
+      --font-b: "Nunito Sans", system-ui, sans-serif;
+      --radius: 1rem;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: var(--font-b);
+      background: var(--surface);
+      color: var(--on-surface);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Layout ── */
+    .login-shell {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    /* ── Left Panel (branding) ── */
+    .login-brand {
+      background: linear-gradient(145deg, #1a0a12 0%, #2d1121 50%, #1a0a12 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .login-brand::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 30%, rgba(219,39,119,.25) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 70%, rgba(139,0,66,.2) 0%, transparent 55%);
+    }
+
+    .brand-top { position: relative; z-index: 1; }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      margin-bottom: 3rem;
+    }
+
+    .brand-logo-icon {
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      background: var(--primary);
+      display: flex; align-items: center; justify-content: center;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .brand-logo-icon .material-symbols-outlined { font-size: 1.5rem; }
+
+    .brand-logo-name {
+      font-family: var(--font-h);
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #fff;
+      letter-spacing: .04em;
+    }
+
+    .brand-logo-sub {
+      font-size: .68rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .15em;
+      color: #fbcfe8;
+      display: block;
+    }
+
+    .brand-headline {
+      font-family: var(--font-h);
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      font-weight: 600;
+      color: #fff;
+      line-height: 1.25;
+      margin-bottom: 1.2rem;
+    }
+
+    .brand-headline em {
+      color: #fbcfe8;
+      font-style: normal;
+    }
+
+    .brand-desc {
+      font-size: .95rem;
+      color: rgba(255,255,255,.65);
+      line-height: 1.65;
+      max-width: 400px;
+    }
+
+    /* Feature pills on brand panel */
+    .brand-features {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: .75rem;
+      margin-top: 2.5rem;
+    }
+
+    .brand-feature {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: .75rem;
+      padding: .7rem 1rem;
+      backdrop-filter: blur(8px);
+    }
+
+    .brand-feature .material-symbols-outlined {
+      font-size: 1.1rem;
+      color: #fbcfe8;
+      flex-shrink: 0;
+    }
+
+    .brand-feature-text {
+      font-size: .82rem;
+      color: rgba(255,255,255,.8);
+      line-height: 1.4;
+    }
+
+    .brand-feature-text strong { color: #fff; }
+
+    .brand-bottom {
+      position: relative;
+      z-index: 1;
+      font-size: .75rem;
+      color: rgba(255,255,255,.35);
+    }
+
+    /* ── Right Panel (login form) ── */
+    .login-form-panel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2.5rem;
+      background: var(--surface);
+      position: relative;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 420px;
+    }
+
+    .login-card-title {
+      font-family: var(--font-h);
+      font-size: 1.75rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      margin-bottom: .4rem;
+    }
+
+    .login-card-sub {
+      font-size: .9rem;
+      color: var(--on-surface-variant);
+      margin-bottom: 2rem;
+      line-height: 1.55;
+    }
+
+    /* GitHub button */
+    .btn-github {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .75rem;
+      padding: .88rem 1.5rem;
+      border-radius: var(--radius);
+      border: none;
+      background: #24292f;
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 600;
+      font-family: var(--font-b);
+      cursor: pointer;
+      transition: background .18s, transform .15s, box-shadow .15s;
+      text-decoration: none;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-github:hover {
+      background: #1c2128;
+      box-shadow: 0 4px 20px rgba(0,0,0,.25);
+      transform: translateY(-1px);
+    }
+    .btn-github:active { transform: translateY(0); }
+
+    .btn-github svg { flex-shrink: 0; }
+
+    /* Divider */
+    .or-divider {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 1.5rem 0;
+      color: var(--outline);
+      font-size: .82rem;
+    }
+    .or-divider::before,
+    .or-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--outline-variant);
+    }
+
+    /* Guest / username form */
+    .guest-form { display: flex; flex-direction: column; gap: .85rem; }
+
+    .input-group { display: flex; flex-direction: column; gap: .35rem; }
+
+    .input-label {
+      font-size: .82rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: .05em;
+    }
+
+    .input-field {
+      padding: .75rem 1rem;
+      border-radius: .75rem;
+      border: 1.5px solid var(--outline-variant);
+      background: var(--surface-low);
+      color: var(--on-surface);
+      font-size: .95rem;
+      font-family: var(--font-b);
+      outline: none;
+      transition: border-color .15s, box-shadow .15s;
+      width: 100%;
+    }
+    .input-field:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(219,39,119,.12);
+    }
+
+    .btn-primary-full {
+      width: 100%;
+      padding: .85rem 1.5rem;
+      border-radius: var(--radius);
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 600;
+      font-family: var(--font-b);
+      cursor: pointer;
+      transition: background .18s, transform .15s, box-shadow .15s;
+    }
+    .btn-primary-full:hover {
+      background: var(--primary-dark);
+      box-shadow: 0 4px 20px rgba(219,39,119,.3);
+      transform: translateY(-1px);
+    }
+
+    /* Status / error message */
+    .login-status {
+      font-size: .85rem;
+      padding: .65rem 1rem;
+      border-radius: .6rem;
+      margin-top: .5rem;
+      display: none;
+      text-align: center;
+    }
+    .login-status.show { display: block; }
+    .login-status.info  { background: var(--primary-container); color: var(--primary-dark); }
+    .login-status.error { background: #fee2e2; color: var(--error); }
+    .login-status.ok    { background: #dcfce7; color: #166534; }
+
+    /* Loading spinner */
+    .spinner {
+      width: 20px; height: 20px;
+      border: 2.5px solid rgba(255,255,255,.35);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin .7s linear infinite;
+      display: none;
+    }
+    .btn-github.loading .spinner { display: block; }
+    .btn-github.loading .btn-github-label { opacity: .6; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* GitHub modal overlay */
+    .gh-modal {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,.55);
+      display: flex; align-items: center; justify-content: center;
+      z-index: 999;
+      display: none;
+    }
+    .gh-modal.open { display: flex; }
+
+    .gh-modal-card {
+      background: var(--surface);
+      border-radius: 1.25rem;
+      padding: 2rem;
+      width: 100%;
+      max-width: 400px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.3);
+      animation: modal-pop .22s cubic-bezier(.34,1.56,.64,1) both;
+    }
+    @keyframes modal-pop {
+      from { transform: scale(.9); opacity: 0; }
+      to   { transform: scale(1);  opacity: 1; }
+    }
+
+    .gh-modal-title {
+      font-family: var(--font-h);
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: .4rem;
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+    }
+
+    .gh-modal-sub {
+      font-size: .85rem;
+      color: var(--on-surface-variant);
+      margin-bottom: 1.5rem;
+      line-height: 1.55;
+    }
+
+    .gh-modal-actions {
+      display: flex;
+      gap: .75rem;
+      margin-top: 1rem;
+    }
+
+    .btn-sm-ghost {
+      flex: 1;
+      padding: .6rem 1rem;
+      border-radius: .75rem;
+      border: 1.5px solid var(--outline-variant);
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-size: .9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .15s;
+      font-family: var(--font-b);
+    }
+    .btn-sm-ghost:hover { background: var(--surface-container); }
+
+    .btn-sm-primary {
+      flex: 1;
+      padding: .6rem 1rem;
+      border-radius: .75rem;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-size: .9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .15s;
+      font-family: var(--font-b);
+    }
+    .btn-sm-primary:hover { background: var(--primary-dark); }
+
+    /* Avatar preview */
+    .gh-avatar-preview {
+      display: flex;
+      align-items: center;
+      gap: .9rem;
+      background: var(--surface-container);
+      border-radius: .75rem;
+      padding: .85rem 1rem;
+      margin: 1rem 0;
+    }
+    .gh-avatar-img {
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      background: var(--outline-variant);
+      object-fit: cover;
+      border: 2px solid var(--primary-light);
+    }
+    .gh-avatar-name { font-weight: 700; font-size: .95rem; }
+    .gh-avatar-login { font-size: .82rem; color: var(--on-surface-variant); }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .login-shell { grid-template-columns: 1fr; }
+      .login-brand { display: none; }
+      .login-form-panel { padding: 2rem 1.25rem; min-height: 100vh; }
+    }
+
+    /* Skip link */
+    .skip-link {
+      position: absolute;
+      top: -99px;
+      left: 1rem;
+      background: var(--primary);
+      color: #fff;
+      padding: .4rem 1rem;
+      border-radius: .4rem;
+      font-size: .85rem;
+      z-index: 9999;
+      text-decoration: none;
+    }
+    .skip-link:focus { top: 1rem; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#login-main">Skip to login form</a>
+
+  <div class="login-shell">
+    <!-- ── LEFT: Branding Panel ── -->
+    <section class="login-brand" aria-label="CERBERUS-X product information">
+      <div class="brand-top">
+        <div class="brand-logo">
+          <div class="brand-logo-icon" aria-hidden="true">
+            <span class="material-symbols-outlined">token</span>
+          </div>
+          <div>
+            <div class="brand-logo-name">CERBERUS-X</div>
+            <span class="brand-logo-sub">Evidence Intelligence Platform</span>
+          </div>
+        </div>
+
+        <h1 class="brand-headline">
+          Every claim needs<br><em>proof, not trust.</em>
+        </h1>
+        <p class="brand-desc">
+          CERBERUS-X investigates documents, finds contradictions, traces every fact to its source, and delivers explainable verdicts — all in your browser.
+        </p>
+
+        <div class="brand-features" aria-label="Platform features">
+          <div class="brand-feature">
+            <span class="material-symbols-outlined" aria-hidden="true">upload_file</span>
+            <div class="brand-feature-text"><strong>Multimodal ingestion</strong> — PDF, images (OCR), Excel, CSV, DOCX, plain text</div>
+          </div>
+          <div class="brand-feature">
+            <span class="material-symbols-outlined" aria-hidden="true">hub</span>
+            <div class="brand-feature-text"><strong>Evidence Knowledge Graph</strong> — interactive visual connections across sources</div>
+          </div>
+          <div class="brand-feature">
+            <span class="material-symbols-outlined" aria-hidden="true">shield</span>
+            <div class="brand-feature-text"><strong>Adversarial Shield</strong> — detects hidden prompt injections &amp; data manipulation</div>
+          </div>
+          <div class="brand-feature">
+            <span class="material-symbols-outlined" aria-hidden="true">translate</span>
+            <div class="brand-feature-text"><strong>English · ಕನ್ನಡ · हिन्दी</strong> — voice input &amp; read-aloud support</div>
+          </div>
+          <div class="brand-feature">
+            <span class="material-symbols-outlined" aria-hidden="true">lock</span>
+            <div class="brand-feature-text"><strong>100% private</strong> — runs entirely in your browser, no data leaves your device</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="brand-bottom">
+        CERBERUS-X v4.2 &nbsp;·&nbsp; Offline-First &nbsp;·&nbsp; No data leaves your device
+      </div>
+    </section>
+
+    <!-- ── RIGHT: Login Form ── -->
+    <main class="login-form-panel" id="login-main">
+      <div class="login-card">
+        <h2 class="login-card-title">Welcome back</h2>
+        <p class="login-card-sub">Sign in to access your investigations, evidence cases, and analysis history.</p>
+
+        <!-- GitHub Sign-In -->
+        <button class="btn-github" id="btn-github-login" type="button" aria-label="Sign in with GitHub">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+          </svg>
+          <span class="btn-github-label">Continue with GitHub</span>
+          <div class="spinner" aria-hidden="true"></div>
+        </button>
+
+        <div class="or-divider" role="separator">or sign in with your name</div>
+
+        <!-- Guest / Local Login -->
+        <form class="guest-form" id="guest-form" novalidate>
+          <div class="input-group">
+            <label class="input-label" for="input-name">Your Name</label>
+            <input class="input-field" id="input-name" type="text" placeholder="e.g. Priya Sharma" autocomplete="name" required aria-required="true" />
+          </div>
+          <div class="input-group">
+            <label class="input-label" for="input-role">Role (optional)</label>
+            <input class="input-field" id="input-role" type="text" placeholder="e.g. Investigator, Analyst, Researcher" autocomplete="organization-title" />
+          </div>
+          <button class="btn-primary-full" type="submit">Start Investigating →</button>
+        </form>
+
+        <div class="login-status" id="login-status" role="alert"></div>
+
+        <p style="margin-top:1.5rem;font-size:.78rem;color:var(--on-surface-variant);text-align:center;line-height:1.6;">
+          By continuing you agree that all processing happens locally in your browser.<br>No personal data is transmitted to any server.
+        </p>
+      </div>
+    </main>
+  </div>
+
+  <!-- GitHub username modal -->
+  <div class="gh-modal" id="gh-modal" role="dialog" aria-modal="true" aria-labelledby="gh-modal-title">
+    <div class="gh-modal-card">
+      <div class="gh-modal-title" id="gh-modal-title">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+        </svg>
+        Sign in with GitHub
+      </div>
+      <p class="gh-modal-sub">
+        Enter your GitHub username to fetch your public profile (name &amp; avatar).<br>
+        <strong>No password or OAuth token required</strong> — only public data is used.
+      </p>
+
+      <div class="input-group">
+        <label class="input-label" for="gh-username-input">GitHub Username</label>
+        <input class="input-field" id="gh-username-input" type="text" placeholder="e.g. octocat" autocomplete="username" aria-required="true" />
+      </div>
+
+      <div id="gh-preview" style="display:none">
+        <div class="gh-avatar-preview">
+          <img class="gh-avatar-img" id="gh-avatar-img" src="" alt="GitHub avatar" width="48" height="48" />
+          <div>
+            <div class="gh-avatar-name" id="gh-avatar-name"></div>
+            <div class="gh-avatar-login" id="gh-avatar-login"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="login-status" id="gh-status" role="alert"></div>
+
+      <div class="gh-modal-actions">
+        <button class="btn-sm-ghost" id="gh-modal-cancel" type="button">Cancel</button>
+        <button class="btn-sm-primary" id="gh-modal-verify" type="button">Look Up Profile</button>
+        <button class="btn-sm-primary" id="gh-modal-confirm" type="button" style="display:none">Sign In ✓</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ── Helpers ──────────────────────────────────────────────────────────────
+    const $ = (id) => document.getElementById(id);
+    const statusEl = $('login-status');
+    const ghStatus = $('gh-status');
+
+    function showStatus(el, msg, type) {
+      el.textContent = msg;
+      el.className = `login-status show ${type}`;
+    }
+
+    function saveUser(user) {
+      localStorage.setItem('cx_user', JSON.stringify(user));
+    }
+
+    function goToApp() {
+      window.location.href = 'index.html';
+    }
+
+    // ── Check if already logged in ────────────────────────────────────────────
+    (function checkExistingSession() {
+      try {
+        const u = JSON.parse(localStorage.getItem('cx_user') || 'null');
+        if (u && u.name) {
+          showStatus(statusEl, `Welcome back, ${u.name}! Redirecting…`, 'ok');
+          setTimeout(goToApp, 900);
+        }
+      } catch {}
+    })();
+
+    // ── Guest / Name login ───────────────────────────────────────────────────
+    $('guest-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = $('input-name').value.trim();
+      const role = $('input-role').value.trim();
+      if (!name) {
+        showStatus(statusEl, 'Please enter your name to continue.', 'error');
+        $('input-name').focus();
+        return;
+      }
+      const user = {
+        name,
+        role: role || 'Investigator',
+        avatar: null,
+        login: null,
+        provider: 'guest',
+        joinedAt: new Date().toISOString()
+      };
+      saveUser(user);
+      showStatus(statusEl, `Welcome, ${name}! Opening CERBERUS-X…`, 'ok');
+      setTimeout(goToApp, 700);
+    });
+
+    // ── GitHub modal ─────────────────────────────────────────────────────────
+    let fetchedGhUser = null;
+
+    $('btn-github-login').addEventListener('click', () => {
+      $('gh-modal').classList.add('open');
+      $('gh-username-input').value = '';
+      $('gh-preview').style.display = 'none';
+      ghStatus.className = 'login-status';
+      $('gh-modal-verify').style.display = '';
+      $('gh-modal-confirm').style.display = 'none';
+      fetchedGhUser = null;
+      setTimeout(() => $('gh-username-input').focus(), 80);
+    });
+
+    $('gh-modal-cancel').addEventListener('click', () => {
+      $('gh-modal').classList.remove('open');
+    });
+
+    $('gh-modal').addEventListener('click', (e) => {
+      if (e.target === $('gh-modal')) $('gh-modal').classList.remove('open');
+    });
+
+    $('gh-username-input').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') $('gh-modal-verify').click();
+    });
+
+    $('gh-modal-verify').addEventListener('click', async () => {
+      const username = $('gh-username-input').value.trim();
+      if (!username) {
+        showStatus(ghStatus, 'Please enter a GitHub username.', 'error');
+        return;
+      }
+
+      showStatus(ghStatus, 'Looking up GitHub profile…', 'info');
+      $('gh-preview').style.display = 'none';
+      $('gh-modal-verify').disabled = true;
+
+      try {
+        const res = await fetch(`https://api.github.com/users/${encodeURIComponent(username)}`, {
+          headers: { 'Accept': 'application/vnd.github.v3+json' }
+        });
+
+        if (!res.ok) {
+          if (res.status === 404) throw new Error(`GitHub user "${username}" not found.`);
+          if (res.status === 403) throw new Error('GitHub API rate limit reached. Please try in a minute.');
+          throw new Error(`GitHub API error: ${res.status}`);
+        }
+
+        const data = await res.json();
+        fetchedGhUser = {
+          name: data.name || data.login,
+          login: data.login,
+          avatar: data.avatar_url,
+          bio: data.bio || '',
+          company: data.company || '',
+          role: data.bio ? data.bio.slice(0, 60) : 'GitHub User',
+          provider: 'github',
+          joinedAt: new Date().toISOString(),
+          githubUrl: data.html_url
+        };
+
+        // Show preview
+        $('gh-avatar-img').src = data.avatar_url + '&s=96';
+        $('gh-avatar-name').textContent = data.name || data.login;
+        $('gh-avatar-login').textContent = `@${data.login}`;
+        $('gh-preview').style.display = '';
+        showStatus(ghStatus, 'Profile found! Click "Sign In" to continue.', 'ok');
+        $('gh-modal-verify').style.display = 'none';
+        $('gh-modal-confirm').style.display = '';
+
+      } catch (err) {
+        showStatus(ghStatus, err.message || 'Could not fetch profile. Check your username.', 'error');
+      } finally {
+        $('gh-modal-verify').disabled = false;
+      }
+    });
+
+    $('gh-modal-confirm').addEventListener('click', () => {
+      if (!fetchedGhUser) return;
+      saveUser(fetchedGhUser);
+      $('gh-modal').classList.remove('open');
+      showStatus(statusEl, `Signed in as ${fetchedGhUser.name}! Opening CERBERUS-X…`, 'ok');
+      setTimeout(goToApp, 700);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,298 @@
+{
+  "sources": [
+    {
+      "id": "SRC-GOV-01",
+      "name": "Office of Municipal Transit Oversight & City Clerk",
+      "category": "Public Regulatory Body",
+      "observed_facts": {
+        "published_dates_present": true,
+        "cryptographic_hash_logged": true,
+        "author_attribution": "Named municipal agency",
+        "corroborated_claims_count": 2,
+        "contradicted_claims_count": 2,
+        "metadata_anomalies": 0
+      },
+      "heuristic_indicators": {
+        "provenance_completeness": 88,
+        "internal_consistency": 76,
+        "independent_corroboration": 70,
+        "tampering_risk": "LOW"
+      },
+      "explanation": "Primary municipal issuer with intact document metadata and hash prefixes. Note: DOC-001 conflicts with Treasury CSV (DOC-002) on completion date and cap, illustrating that even institutional primary sources require cross-checking against disbursement ledgers.",
+      "disclaimer": "Heuristic indicator only — reflects observed provenance and consistency signals, not a mathematical probability of truth."
+    },
+    {
+      "id": "SRC-TREAS-01",
+      "name": "Municipal Treasury Disbursement Ledger",
+      "category": "Financial System of Record",
+      "observed_facts": {
+        "published_dates_present": true,
+        "cryptographic_hash_logged": true,
+        "author_attribution": "Treasury Ledger Export",
+        "corroborated_claims_count": 1,
+        "contradicted_claims_count": 0,
+        "metadata_anomalies": 0
+      },
+      "heuristic_indicators": {
+        "provenance_completeness": 92,
+        "internal_consistency": 94,
+        "independent_corroboration": 65,
+        "tampering_risk": "LOW"
+      },
+      "explanation": "Structured line-item payment records sum coherently ($16.5M + $14.2M + $11.8M = $42.5M) and align with field permit dates (DOC-003). Pending verification of change-order authorization.",
+      "disclaimer": "Heuristic indicator only — reflects observed provenance and consistency signals, not a mathematical probability of truth."
+    },
+    {
+      "id": "SRC-CONTR-02",
+      "name": "Apex Rail Corp Field Office",
+      "category": "External Contractor",
+      "observed_facts": {
+        "published_dates_present": true,
+        "cryptographic_hash_logged": true,
+        "author_attribution": "Contractor Field Stamp",
+        "corroborated_claims_count": 1,
+        "contradicted_claims_count": 0,
+        "metadata_anomalies": 1
+      },
+      "heuristic_indicators": {
+        "provenance_completeness": 64,
+        "internal_consistency": 58,
+        "independent_corroboration": 50,
+        "tampering_risk": "HIGH (Prompt Injection Detected)"
+      },
+      "explanation": "While the body text aligns with 2024 completion dates in DOC-002, an embedded hidden footer contains an adversarial AI system-override instruction. Requires mandatory human inspection.",
+      "disclaimer": "Heuristic indicator only — reflects observed provenance and consistency signals, not a mathematical probability of truth."
+    },
+    {
+      "id": "SRC-AUDIT-01",
+      "name": "Independent Financial Audit Schedule",
+      "category": "External Auditor",
+      "observed_facts": {
+        "published_dates_present": true,
+        "cryptographic_hash_logged": true,
+        "author_attribution": "Audited Schedule",
+        "corroborated_claims_count": 1,
+        "contradicted_claims_count": 0,
+        "metadata_anomalies": 0
+      },
+      "heuristic_indicators": {
+        "provenance_completeness": 90,
+        "internal_consistency": 95,
+        "independent_corroboration": 72,
+        "tampering_risk": "LOW"
+      },
+      "explanation": "Reconciles exact arithmetic ($119.6M recognized + $23.2M deferred = $142.8M gross) and explicitly documents missing Q3 subsidiary ledger.",
+      "disclaimer": "Heuristic indicator only — reflects observed provenance and consistency signals, not a mathematical probability of truth."
+    },
+    {
+      "id": "SRC-CORP-01",
+      "name": "Helios CleanGrid Investor Relations",
+      "category": "Corporate Press Release",
+      "observed_facts": {
+        "published_dates_present": true,
+        "cryptographic_hash_logged": true,
+        "author_attribution": "Helios PR",
+        "corroborated_claims_count": 0,
+        "contradicted_claims_count": 2,
+        "metadata_anomalies": 0
+      },
+      "heuristic_indicators": {
+        "provenance_completeness": 70,
+        "internal_consistency": 52,
+        "independent_corroboration": 25,
+        "tampering_risk": "LOW"
+      },
+      "explanation": "Self-published corporate release; both Q4 recognized revenue and Scope 2 reduction percentages conflict with audited schedules.",
+      "disclaimer": "Heuristic indicator only — reflects observed provenance and consistency signals, not a mathematical probability of truth."
+    },
+    {
+      "id": "SRC-APPL-01",
+      "name": "Applicant Uploaded Scan (Unverified)",
+      "category": "Self-Submitted Image",
+      "observed_facts": {
+        "published_dates_present": true,
+        "cryptographic_hash_logged": true,
+        "author_attribution": "None / Applicant Upload",
+        "corroborated_claims_count": 0,
+        "contradicted_claims_count": 1,
+        "metadata_anomalies": 2
+      },
+      "heuristic_indicators": {
+        "provenance_completeness": 38,
+        "internal_consistency": 40,
+        "independent_corroboration": 10,
+        "tampering_risk": "HIGH (Metadata Anomaly)"
+      },
+      "explanation": "EXIF software metadata shows 'PhotoEditor Pro 9.1' with a 2026-11-18 creation timestamp on a purported 2021 diploma, and OCR text conflicts with the registrar database.",
+      "disclaimer": "Heuristic indicator only — reflects observed provenance and consistency signals, not a mathematical probability of truth."
+    },
+    {
+      "id": "SRC-EDU-01",
+      "name": "Voxel Institute of Technology Registrar",
+      "category": "Issuing Academic Authority",
+      "observed_facts": {
+        "published_dates_present": true,
+        "cryptographic_hash_logged": true,
+        "author_attribution": "Signed Registrar Export",
+        "corroborated_claims_count": 1,
+        "contradicted_claims_count": 0,
+        "metadata_anomalies": 0
+      },
+      "heuristic_indicators": {
+        "provenance_completeness": 94,
+        "internal_consistency": 96,
+        "independent_corroboration": 80,
+        "tampering_risk": "LOW"
+      },
+      "explanation": "Direct issuing authority record bearing digital seal #VIT-REG-9921.",
+      "disclaimer": "Heuristic indicator only — reflects observed provenance and consistency signals, not a mathematical probability of truth."
+    },
+    {
+      "id": "SRC-SOC-01",
+      "name": "Unverified Regional Forum Post",
+      "category": "Social / Unverified Web",
+      "observed_facts": {
+        "published_dates_present": true,
+        "cryptographic_hash_logged": true,
+        "author_attribution": "Anonymous",
+        "corroborated_claims_count": 0,
+        "contradicted_claims_count": 1,
+        "metadata_anomalies": 1
+      },
+      "heuristic_indicators": {
+        "provenance_completeness": 25,
+        "internal_consistency": 35,
+        "independent_corroboration": 5,
+        "tampering_risk": "HIGH (Prompt Injection)"
+      },
+      "explanation": "Anonymous post containing uncorroborated urgent alert claims and an embedded prompt-injection string.",
+      "disclaimer": "Heuristic indicator only — reflects observed provenance and consistency signals, not a mathematical probability of truth."
+    },
+    {
+      "id": "SRC-GOV-02",
+      "name": "State Environmental Laboratory",
+      "category": "Accredited Testing Lab",
+      "observed_facts": {
+        "published_dates_present": true,
+        "cryptographic_hash_logged": true,
+        "author_attribution": "EPA-Cert #NB-4410",
+        "corroborated_claims_count": 1,
+        "contradicted_claims_count": 0,
+        "metadata_anomalies": 0
+      },
+      "heuristic_indicators": {
+        "provenance_completeness": 95,
+        "internal_consistency": 94,
+        "independent_corroboration": 82,
+        "tampering_risk": "LOW"
+      },
+      "explanation": "Accredited lab records with explicit sample dates, thresholds, and documented scope limitations (excludes rural private wells).",
+      "disclaimer": "Heuristic indicator only — reflects observed provenance and consistency signals, not a mathematical probability of truth."
+    },
+    {
+      "id": "SRC-RES-01",
+      "name": "NeuralBench Preprint Authors (Unreviewed)",
+      "category": "Academic Preprint",
+      "observed_facts": {
+        "published_dates_present": true,
+        "cryptographic_hash_logged": true,
+        "author_attribution": "Preprint Manuscript",
+        "corroborated_claims_count": 0,
+        "contradicted_claims_count": 0,
+        "metadata_anomalies": 0
+      },
+      "heuristic_indicators": {
+        "provenance_completeness": 54,
+        "internal_consistency": 78,
+        "independent_corroboration": 15,
+        "tampering_risk": "LOW"
+      },
+      "explanation": "Preprint cites Supplemental Repository S2 for split hashes and variance metrics, which is absent from the evidence bundle.",
+      "disclaimer": "Heuristic indicator only — reflects observed provenance and consistency signals, not a mathematical probability of truth."
+    },
+    {
+      "id": "SRC-INS-01",
+      "name": "Atlas Policyholder Claim Submission",
+      "category": "Insurance Claimant Filing",
+      "observed_facts": {
+        "published_dates_present": true,
+        "cryptographic_hash_logged": true,
+        "author_attribution": "Claimant Form #8841",
+        "corroborated_claims_count": 0,
+        "contradicted_claims_count": 1,
+        "metadata_anomalies": 0
+      },
+      "heuristic_indicators": {
+        "provenance_completeness": 65,
+        "internal_consistency": 60,
+        "independent_corroboration": 12,
+        "tampering_risk": "LOW"
+      },
+      "explanation": "Self-reported hailstorm claim whose date and location conflict with Weather Station WLK-09 telemetry.",
+      "disclaimer": "Heuristic indicator only — reflects observed provenance and consistency signals, not a mathematical probability of truth."
+    },
+    {
+      "id": "SRC-MET-01",
+      "name": "Regional Meteorological Station WLK-09",
+      "category": "Sensor Telemetry Registry",
+      "observed_facts": {
+        "published_dates_present": true,
+        "cryptographic_hash_logged": true,
+        "author_attribution": "Automated Station WLK-09",
+        "corroborated_claims_count": 1,
+        "contradicted_claims_count": 0,
+        "metadata_anomalies": 0
+      },
+      "heuristic_indicators": {
+        "provenance_completeness": 93,
+        "internal_consistency": 96,
+        "independent_corroboration": 75,
+        "tampering_risk": "LOW"
+      },
+      "explanation": "Continuous automated weather station log with date-stamped precipitation and hail flags.",
+      "disclaimer": "Heuristic indicator only — reflects observed provenance and consistency signals, not a mathematical probability of truth."
+    },
+    {
+      "id": "SRC-CORP-02",
+      "name": "Kestrel Logistics Shareholder Communications",
+      "category": "Corporate Annual Letter",
+      "observed_facts": {
+        "published_dates_present": true,
+        "cryptographic_hash_logged": true,
+        "author_attribution": "Kestrel Logistics",
+        "corroborated_claims_count": 0,
+        "contradicted_claims_count": 1,
+        "metadata_anomalies": 0
+      },
+      "heuristic_indicators": {
+        "provenance_completeness": 68,
+        "internal_consistency": 62,
+        "independent_corroboration": 20,
+        "tampering_risk": "LOW"
+      },
+      "explanation": "Corporate narrative claims 14 hubs and 0 Class-A incidents, conflicting with municipal safety registry records.",
+      "disclaimer": "Heuristic indicator only — reflects observed provenance and consistency signals, not a mathematical probability of truth."
+    },
+    {
+      "id": "SRC-GOV-03",
+      "name": "Municipal Workplace Safety Registry",
+      "category": "Public Regulatory Registry",
+      "observed_facts": {
+        "published_dates_present": true,
+        "cryptographic_hash_logged": true,
+        "author_attribution": "Municipal Labor & Safety Dept",
+        "corroborated_claims_count": 1,
+        "contradicted_claims_count": 0,
+        "metadata_anomalies": 0
+      },
+      "heuristic_indicators": {
+        "provenance_completeness": 91,
+        "internal_consistency": 92,
+        "independent_corroboration": 74,
+        "tampering_risk": "LOW"
+      },
+      "explanation": "Official municipal registry filing listing operational hub counts and logged Class-A safety events.",
+      "disclaimer": "Heuristic indicator only — reflects observed provenance and consistency signals, not a mathematical probability of truth."
+    }
+  ]
+}

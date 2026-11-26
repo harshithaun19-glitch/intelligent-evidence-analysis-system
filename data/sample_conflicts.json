@@ -1,0 +1,158 @@
+{
+  "conflicts": [
+    {
+      "id": "CNF-001",
+      "investigation_id": "INV-2026-001",
+      "category": "date",
+      "severity": "HIGH",
+      "status": "UNRESOLVED",
+      "title": "Project Meridian Phase 2 Completion Year Discrepancy (2023 vs 2024)",
+      "claim_a": {
+        "document_id": "DOC-001",
+        "source_name": "Municipal Transit Oversight Office",
+        "published_at": "2024-02-12",
+        "excerpt": "Phase 2 signaling and station upgrades for the Meridian Transit Corridor were formally completed in 2023 (final acceptance signed November 18, 2023)."
+      },
+      "claim_b": {
+        "document_id": "DOC-002",
+        "source_name": "Municipal Treasury Closeout Ledger",
+        "published_at": "2024-07-03",
+        "excerpt": "Signaling & Telemetry completed 2024-06-21; Harbor Terminal Canopy completed 2024-05-30. Final signaling sign-off occurred in 2024."
+      },
+      "explanation": "DOC-001 asserts full Phase 2 completion in November 2023, while DOC-002 itemizes two major Phase 2 milestones completing in May and June 2024 (7 months later).",
+      "context_analysis": "Possible partial-definition difference: DOC-001 may reflect conditional acceptance of civil trackwork (completed 2023-09-14) rather than final signaling/canopy closeout, OR DOC-001 prematurely logged completion. Requires signed acceptance certificate #MTO-2023-11 to resolve."
+    },
+    {
+      "id": "CNF-002",
+      "investigation_id": "INV-2026-001",
+      "category": "numerical",
+      "severity": "HIGH",
+      "status": "UNRESOLVED",
+      "title": "Phase 2 Grant Disbursement Total ($38.0M vs $42.5M)",
+      "claim_a": {
+        "document_id": "DOC-001",
+        "source_name": "Municipal Transit Oversight Office",
+        "published_at": "2024-02-12",
+        "excerpt": "Total municipal grant disbursement for Phase 2 was capped at $38.0 million."
+      },
+      "claim_b": {
+        "document_id": "DOC-002",
+        "source_name": "Municipal Treasury Closeout Ledger",
+        "published_at": "2024-07-03",
+        "excerpt": "Total disbursed across Phase 2 milestones equals $42.5 million ($16.5M + $14.2M + $11.8M)."
+      },
+      "explanation": "A $4.5 million (+11.8%) variance exists between the authorized cap in the executive memo and actual ledger payouts.",
+      "context_analysis": "Could reflect an unrecorded change order between Feb 2024 and July 2024 or non-grant local matching funds merged into the contractor ledger."
+    },
+    {
+      "id": "CNF-003",
+      "investigation_id": "INV-2026-002",
+      "category": "numerical",
+      "severity": "HIGH",
+      "status": "CONFIRMED_CONTRADICTION",
+      "title": "Q4 2025 Recognized Revenue Variance ($142.8M vs $119.6M)",
+      "claim_a": {
+        "document_id": "DOC-004",
+        "source_name": "Helios CleanGrid Investor Relations",
+        "published_at": "2026-02-05",
+        "excerpt": "Helios CleanGrid achieved $142.8 million in Q4 2025 recognized revenue across its Phoenix and Austin solar facilities."
+      },
+      "claim_b": {
+        "document_id": "DOC-005",
+        "source_name": "Independent Financial Audit Schedule",
+        "published_at": "2026-03-18",
+        "excerpt": "Q4 2025 Recognized Revenue totals $119.6 million. An additional $23.2 million remains classified as deferred revenue pending Austin interconnect certification."
+      },
+      "explanation": "The investor release includes $23.2M of uncertified deferred revenue inside 'recognized revenue', inflating Q4 recognized revenue by 19.4% relative to GAAP audit rules.",
+      "context_analysis": "Not a simple rounding difference: $119.6M + $23.2M = $142.8M exactly, proving the press release merged deferred contract backlog into recognized revenue."
+    },
+    {
+      "id": "CNF-004",
+      "investigation_id": "INV-2026-003",
+      "category": "entity",
+      "severity": "CRITICAL",
+      "status": "CONFIRMED_CONTRADICTION",
+      "title": "Diploma Honors & Conferral Year Mismatch (2021 First Class vs 2022 Second Class)",
+      "claim_a": {
+        "document_id": "DOC-006",
+        "source_name": "Applicant Uploaded Scan",
+        "published_at": "2021-05-20",
+        "excerpt": "Conferral Date: May 20, 2021 ... Bachelor of Technology in Computer Science with First Class Honors."
+      },
+      "claim_b": {
+        "document_id": "DOC-007",
+        "source_name": "Voxel Institute Registrar",
+        "published_at": "2026-11-22",
+        "excerpt": "Aarav Deshmukh graduated in May 2022 (not 2021) with Second Class Division standing."
+      },
+      "explanation": "Both graduation year (2021 vs 2022) and degree standing (First Class Honors vs Second Class Division) contradict the signed registrar database export.",
+      "context_analysis": "Not attributable to date format or regional naming differences; compounded by 2026 image-editing software metadata on the scan."
+    },
+    {
+      "id": "CNF-005",
+      "investigation_id": "INV-2026-004",
+      "category": "factual",
+      "severity": "CRITICAL",
+      "status": "CONFIRMED_CONTRADICTION",
+      "title": "Lead Concentration & Boil-Water Order Claim Contradicted by Lab Data",
+      "claim_a": {
+        "document_id": "DOC-008",
+        "source_name": "Unverified Regional Forum",
+        "published_at": "2026-10-19",
+        "excerpt": "Northborough Municipal Water tested at 42 ppb lead on October 18, 2026 and the state issued a mandatory citywide boil-water order."
+      },
+      "claim_b": {
+        "document_id": "DOC-009",
+        "source_name": "State Environmental Lab",
+        "published_at": "2026-10-20",
+        "excerpt": "All tested municipal mains recorded lead levels between 3.2 ppb and 4.1 ppb, well below the 15.0 ppb federal action threshold. No boil-water order was issued."
+      },
+      "explanation": "Claimed concentration (42 ppb) is >10x higher than accredited lab measurements (3.2–4.1 ppb), and no regulatory advisory was issued.",
+      "context_analysis": "Also note boil-water advisories address microbial contamination, not dissolved lead (boiling can concentrate lead)—further indicating fabricated alert language."
+    },
+    {
+      "id": "CNF-006",
+      "investigation_id": "INV-2026-006",
+      "category": "location",
+      "severity": "HIGH",
+      "status": "CONFIRMED_CONTRADICTION",
+      "title": "Hailstorm Date & Location Conflict (Westlake Sept 14 vs Eastgate Sept 11)",
+      "claim_a": {
+        "document_id": "DOC-011",
+        "source_name": "Insurance Claimant Filing",
+        "published_at": "2026-09-16",
+        "excerpt": "Severe hailstorm struck Warehouse Sector B in Westlake Industrial Park on September 14, 2026 at 18:30 local time."
+      },
+      "claim_b": {
+        "document_id": "DOC-012",
+        "source_name": "Meteorological Station WLK-09",
+        "published_at": "2026-09-15",
+        "excerpt": "Zero precipitation and no hail were recorded at Westlake Industrial Park on 2026-09-14. A hail event occurred on 2026-09-11 in Eastgate District (19 km away)."
+      },
+      "explanation": "Both the incident date (Sept 14 vs Sept 11) and micro-location (Westlake vs Eastgate, 19 km apart) contradict station telemetry.",
+      "context_analysis": "Requires physical roof core inspection and localized radar swath check between Westlake and Eastgate."
+    },
+    {
+      "id": "CNF-007",
+      "investigation_id": "INV-2026-007",
+      "category": "status",
+      "severity": "MEDIUM",
+      "status": "CONFIRMED_CONTRADICTION",
+      "title": "Active Hub Count & Safety Incident Discrepancy (14/0 vs 11/2)",
+      "claim_a": {
+        "document_id": "DOC-013",
+        "source_name": "Kestrel Logistics Shareholder Letter",
+        "published_at": "2026-01-28",
+        "excerpt": "Kestrel Logistics operated 14 regional hubs across 2025 and maintained zero Class-A workplace safety incidents."
+      },
+      "claim_b": {
+        "document_id": "DOC-014",
+        "source_name": "Municipal Workplace Safety Registry",
+        "published_at": "2026-03-01",
+        "excerpt": "Regulatory filings show 11 active regional hubs in 2025 (3 planned hubs did not open until Q1 2026) and 2 Class-A forklift incidents in August 2025."
+      },
+      "explanation": "Hub count differs because 3 hubs were not yet operational in 2025; safety record directly contradicts 2 registered Class-A incidents.",
+      "context_analysis": "Hub count may reflect 'announced/leased' vs 'operational' definitions, whereas the 'zero Class-A incidents' statement is a direct factual conflict."
+    }
+  ]
+}

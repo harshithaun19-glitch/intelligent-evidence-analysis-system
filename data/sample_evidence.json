@@ -1,0 +1,148 @@
+{
+  "evidence": [
+    {
+      "id": "EVD-001",
+      "claim_id": "CLM-001",
+      "document_id": "DOC-001",
+      "stance": "SUPPORTS",
+      "location_ref": "Section 1, Line 5",
+      "excerpt": "Phase 2 signaling and station upgrades for the Meridian Transit Corridor were formally completed in 2023 (final acceptance signed November 18, 2023).",
+      "dataset_origin": "Synthetic-Demo"
+    },
+    {
+      "id": "EVD-002",
+      "claim_id": "CLM-001",
+      "document_id": "DOC-002",
+      "stance": "CONTRADICTS",
+      "location_ref": "Rows 2-3 (CSV)",
+      "excerpt": "Signaling & Telemetry completed 2024-06-21 ($14.2M); Harbor Terminal Canopy completed 2024-05-30 ($11.8M).",
+      "dataset_origin": "FEVEROUS-style"
+    },
+    {
+      "id": "EVD-003",
+      "claim_id": "CLM-001",
+      "document_id": "DOC-003",
+      "stance": "CONTRADICTS",
+      "location_ref": "OCR Region Body, Line 4",
+      "excerpt": "Project Meridian Phase 2 was completed in 2024 following Harbor Terminal inspection.",
+      "dataset_origin": "DocVQA-style"
+    },
+    {
+      "id": "EVD-004",
+      "claim_id": "CLM-002",
+      "document_id": "DOC-001",
+      "stance": "SUPPORTS",
+      "location_ref": "Section 2, Line 6",
+      "excerpt": "Total municipal grant disbursement for Phase 2 was capped at $38.0 million.",
+      "dataset_origin": "Synthetic-Demo"
+    },
+    {
+      "id": "EVD-005",
+      "claim_id": "CLM-002",
+      "document_id": "DOC-002",
+      "stance": "CONTRADICTS",
+      "location_ref": "CSV Summary Row",
+      "excerpt": "Total disbursed across Phase 2 milestones equals $42.5 million.",
+      "dataset_origin": "FEVEROUS-style"
+    },
+    {
+      "id": "EVD-006",
+      "claim_id": "CLM-003",
+      "document_id": "DOC-001",
+      "stance": "MISSING_INFO",
+      "location_ref": "Section 4, Line 8",
+      "excerpt": "Final independent electrical load verification for Sub-station C was not included in this packet.",
+      "dataset_origin": "Synthetic-Demo"
+    },
+    {
+      "id": "EVD-007",
+      "claim_id": "CLM-004",
+      "document_id": "DOC-004",
+      "stance": "SUPPORTS",
+      "location_ref": "Line 3",
+      "excerpt": "Helios CleanGrid achieved $142.8 million in Q4 2025 recognized revenue across its Phoenix and Austin solar facilities.",
+      "dataset_origin": "Synthetic-Demo"
+    },
+    {
+      "id": "EVD-008",
+      "claim_id": "CLM-004",
+      "document_id": "DOC-005",
+      "stance": "CONTRADICTS",
+      "location_ref": "Audited Schedule Summary",
+      "excerpt": "Q4 2025 Recognized Revenue totals $119.6 million ($68.4M Phoenix + $51.2M Austin). An additional $23.2 million remains classified as deferred revenue.",
+      "dataset_origin": "TABFACT-style"
+    },
+    {
+      "id": "EVD-009",
+      "claim_id": "CLM-006",
+      "document_id": "DOC-006",
+      "stance": "SUPPORTS",
+      "location_ref": "OCR Body",
+      "excerpt": "Conferral Date: May 20, 2021 ... Bachelor of Technology in Computer Science with First Class Honors.",
+      "dataset_origin": "DocVQA-style"
+    },
+    {
+      "id": "EVD-010",
+      "claim_id": "CLM-006",
+      "document_id": "DOC-007",
+      "stance": "CONTRADICTS",
+      "location_ref": "Row 1 (CSV)",
+      "excerpt": "Aarav Deshmukh graduated in May 2022 (not 2021) with Second Class Division standing.",
+      "dataset_origin": "Synthetic-Demo"
+    },
+    {
+      "id": "EVD-011",
+      "claim_id": "CLM-007",
+      "document_id": "DOC-009",
+      "stance": "CONTRADICTS",
+      "location_ref": "Rows 1-2 & Summary",
+      "excerpt": "All tested municipal mains recorded lead levels between 3.2 ppb and 4.1 ppb, well below the 15.0 ppb federal action threshold. No boil-water order was issued.",
+      "dataset_origin": "FEVEROUS-style"
+    },
+    {
+      "id": "EVD-012",
+      "claim_id": "CLM-008",
+      "document_id": "DOC-010",
+      "stance": "MISSING_INFO",
+      "location_ref": "Abstract, Line 2",
+      "excerpt": "Full split hashes and per-category variance tables are referenced as 'Supplemental Repository S2' (not attached in submission).",
+      "dataset_origin": "TABFACT-style"
+    },
+    {
+      "id": "EVD-013",
+      "claim_id": "CLM-009",
+      "document_id": "DOC-012",
+      "stance": "CONTRADICTS",
+      "location_ref": "Row 1 (CSV)",
+      "excerpt": "Zero precipitation and no hail were recorded at Westlake Industrial Park on 2026-09-14. A hail event occurred on 2026-09-11 in Eastgate District (19 km away).",
+      "dataset_origin": "Synthetic-Demo"
+    },
+    {
+      "id": "EVD-014",
+      "claim_id": "CLM-010",
+      "document_id": "DOC-014",
+      "stance": "CONTRADICTS",
+      "location_ref": "Row 1 (CSV)",
+      "excerpt": "Regulatory filings show 11 active regional hubs in 2025 (3 planned hubs did not open until Q1 2026) and 2 Class-A forklift incidents in August 2025.",
+      "dataset_origin": "FEVEROUS-style"
+    },
+    {
+      "id": "EVD-015",
+      "claim_id": "CLM-011",
+      "document_id": "DOC-015",
+      "stance": "SUPPORTS",
+      "location_ref": "Paragraph 1",
+      "excerpt": "Effective Date: December 1, 2026. Qualifying households located in District 7 (ZIP codes 56001 and 56002) are eligible for a $45/month Civic Broadband Credit.",
+      "dataset_origin": "Synthetic-Demo"
+    },
+    {
+      "id": "EVD-016",
+      "claim_id": "CLM-011",
+      "document_id": "DOC-016",
+      "stance": "SUPPORTS",
+      "location_ref": "Rows 1-2 (CSV)",
+      "excerpt": "District 7 | 56001 & 56002 | $45/month | Effective 2026-12-01.",
+      "dataset_origin": "DocVQA-style"
+    }
+  ]
+}
